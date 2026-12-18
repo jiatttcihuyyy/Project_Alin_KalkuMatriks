@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalkulator Matriks</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="page">
+        <header class="hero">
+            <p class="eyebrow">Project Aljabar Linear</p>
+            <h1>Kalkulator Matriks</h1>
+        </header>
+
+        <section class="panel setup">
+            <div>
+                <h2>Deskripsi Project</h2>
+                <p class="hint">Kalkulator matriks sederhana untuk melakukan operasi pada matriks.</p>
+            </div>
+        </section>
+
+        <section class="matrix-section">
+            <div class="matrix-card">
+                <div class="matrix-card-top">
+                    <div class="section-title">
+                        <span class="matrix-label label-a">A</span>
+                        <h2>Matriks A</h2>
+                    </div>
+                    <div class="matrix-dimensions" aria-label="Ukuran matriks A">
+                        <label class="size-control" for="matrixARows">Baris
+                            <select id="matrixARows"></select>
+                        </label>
+                        <span class="dimension-times" aria-hidden="true">×</span>
+                        <label class="size-control" for="matrixAColumns">Kolom
+                            <select id="matrixAColumns"></select>
+                        </label>
+                    </div>
+                </div>
+                <div id="matrixA" class="matrix-grid" aria-label="Input matriks A"></div>
+                <div class="matrix-actions" aria-label="Operasi matriks A">
+                    <button type="button" data-operation="transpose" data-matrix-target="A">Transpose Aᵀ</button>
+                    <button type="button" data-operation="determinant" data-matrix-target="A">Determinan det(A)</button>
+                    <button type="button" data-operation="inverse" data-matrix-target="A">Invers A⁻¹</button>
+                    <button type="button" data-operation="trace" data-matrix-target="A">Trace tr(AAᵀ)</button>
+                </div>
+                <details class="matrix-extra-operations">
+                    <summary>Operasi tambahan A</summary>
+                    <div class="extra-operation-controls">
+                        <div class="extra-operation-group">
+                            <label for="matrixAScalar">Skalar k
+                                <input id="matrixAScalar" class="scalar-value" type="text" inputmode="text" value="2">
+                            </label>
+                            <button type="button" data-operation="scale" data-matrix-target="A">Kali skalar</button>
+                        </div>
+                        <div class="extra-operation-group">
+                            <label for="matrixACofactorRow">Baris i
+                                <select id="matrixACofactorRow"></select>
+                            </label>
+                            <label for="matrixACofactorColumn">Kolom j
+                                <select id="matrixACofactorColumn"></select>
+                            </label>
+                            <button type="button" data-operation="cofactor" data-matrix-target="A">Cari kofaktor</button>
+                        </div>
+                    </div>
+                </details>
+            </div>
+            <div class="matrix-card">
+                <div class="matrix-card-top">
+                    <div class="section-title">
+                        <span class="matrix-label label-b">B</span>
+                        <h2>Matriks B</h2>
+                    </div>
+                    <div class="matrix-dimensions" aria-label="Ukuran matriks B">
+                        <label class="size-control" for="matrixBRows">Baris
+                            <select id="matrixBRows"></select>
+                        </label>
+                        <span class="dimension-times" aria-hidden="true">×</span>
+                        <label class="size-control" for="matrixBColumns">Kolom
+                            <select id="matrixBColumns"></select>
+                        </label>
+                    </div>
+                </div>
+                <div id="matrixB" class="matrix-grid" aria-label="Input matriks B"></div>
+                <div class="matrix-actions" aria-label="Operasi matriks B">
+                    <button type="button" data-operation="transpose" data-matrix-target="B">Transpose Bᵀ</button>
+                    <button type="button" data-operation="determinant" data-matrix-target="B">Determinan det(B)</button>
+                    <button type="button" data-operation="inverse" data-matrix-target="B">Invers B⁻¹</button>
+                    <button type="button" data-operation="trace" data-matrix-target="B">Trace tr(BBᵀ)</button>
+                </div>
+                <details class="matrix-extra-operations">
+                    <summary>Operasi tambahan B</summary>
+                    <div class="extra-operation-controls">
+                        <div class="extra-operation-group">
+                            <label for="matrixBScalar">Skalar k
+                                <input id="matrixBScalar" class="scalar-value" type="text" inputmode="text" value="2">
+                            </label>
+                            <button type="button" data-operation="scale" data-matrix-target="B">Kali skalar</button>
+                        </div>
+                        <div class="extra-operation-group">
+                            <label for="matrixBCofactorRow">Baris i
+                                <select id="matrixBCofactorRow"></select>
+                            </label>
+                            <label for="matrixBCofactorColumn">Kolom j
+                                <select id="matrixBCofactorColumn"></select>
+                            </label>
+                            <button type="button" data-operation="cofactor" data-matrix-target="B">Cari kofaktor</button>
+                        </div>
+                    </div>
+                </details>
+            </div>
+        </section>
+
+        <section class="panel operations">
+            <div>
+                <h2>Pilih operasi</h2>
+                <p class="hint">Pilih operasi untuk melihat langkah dan hasil.</p>
+            </div>
+            <div class="operation-rules" aria-label="Syarat ukuran operasi">
+                <div>
+                    <strong>Perkalian</strong>
+                    <span>Kolom A harus sama dengan baris B</span>
+                </div>
+            </div>
+            <label id="inverseMethodControl" class="inverse-method-control" for="inverseMethod">
+                Metode invers
+                <span class="control-hint">Aktif setelah memilih Invers A atau B</span>
+                <select id="inverseMethod" disabled>
+                    <option value="adjoint">Adjoin</option>
+                    <option value="obe">OBE (Gauss–Jordan)</option>
+                </select>
+            </label>
+            <div class="button-list">
+                <button type="button" data-operation="add">Penjumlahan <span>A + B</span></button>
+                <button type="button" data-operation="subtract">Pengurangan <span>A − B</span></button>
+                <button type="button" data-operation="multiply">Perkalian <span>A × B</span></button>
+            </div>
+        </section>
+
+        <section id="resultPanel" class="panel result-panel" aria-live="polite">
+            <div class="result-heading">
+                <div>
+                    <p class="eyebrow">HASIL PERHITUNGAN</p>
+                    <h2 id="resultTitle">Hasil akan muncul di sini</h2>
+                </div>
+                <button id="clearButton" class="clear-button" type="button">Bersihkan hasil</button>
+            </div>
+            <p id="message" class="message">Isi matriks, lalu pilih operasi yang ingin dihitung.</p>
+            <div id="steps"></div>
+            <div id="result"></div>
+        </section>
+
+        <footer>Dibuat dengan HTML, CSS, dan JavaScript dasar.</footer>
+    </main>
+    <script src="matrix-math.js"></script>
+    <script src="matrix-ui.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
